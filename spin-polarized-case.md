@@ -5,7 +5,7 @@ This page describes the basic workflow of using the VASP2WANNIER90 interface to 
 - [Band_analysis](#Band_analysis)
 - [Wannierzation](#Wannierzation)
 
-### SCF
+## SCF
 Keywords needed:
 ```
 ISPIN = 2
@@ -29,7 +29,7 @@ This can be done with the standard version `vasp_std` or the non-collinear versi
 
 The goal of this step is to generate self-consistent Bloch wavefunctions (in `WAVECAR`) and charge density (in `CHGCAR`).
 
-### Band_analysis
+## Band_analysis
 keywords needed:
 ```
 ISPIN = 2
@@ -40,7 +40,7 @@ LORBIT = .TRUE.
 ```
 Then, using `p4vasp` or `pyband` you can plot the fat-bands and analysis which bands you want to wannierize and, additionally, the energy windows to use.
 
-### Wannierzation
+## Wannierzation
 - keywords needed:
 ```
 ISPIN = 2
