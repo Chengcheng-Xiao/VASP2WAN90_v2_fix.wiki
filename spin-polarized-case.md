@@ -49,14 +49,14 @@ LWANNIER90 = .TRUE.
 ```
 
 - files needed:
- - wannier90.up.win
- - wannier90.dn.win
- - WAVECAR
- - CHGCAR
- - INCAR
- - KPOINTS
- - POSCAR
- - POTCAR
+  - wannier90.up.win
+  - wannier90.dn.win
+  - WAVECAR
+  - CHGCAR
+  - INCAR
+  - KPOINTS
+  - POSCAR
+  - POTCAR
 
 The `wannier90.up.win` and `wannier90.dn.win` files should at least contain:
 ```
