@@ -12,20 +12,20 @@ LNONCOLLINEAR = .TRUE.
 LCHARG = .TRUE.
 LWAVE = .TRUE.
 ```
-keyword optional
-smearing can be optionally used.
+keywords optional:
+- smearing:
 ```
 ISMEAR = 0
 SIGMA = xxx
 ```
-orbital projection can be optionally turned on.
+- orbital projections:
 ```
 LORBIT = 11
 ```
-spin-orbital couplint can be optionally turned on. It is recommended to switch off symmetry.
+spin-orbital coupling:
 ```
 LSORBIT = .TRUE.
-ISYM = -1
+ISYM = -1 # turn off symmetry for SOC calculations(optional)
 ```
 optionally run a spin-polarized calculation (collinear) and save its WAVECAR and CHGCAR for the non-collinear SCF.
 
@@ -101,7 +101,6 @@ And you should have:
 - wannier90.amn
 - wannier90.eig
 
-in your directory. And VASP has automatically written the other necessary blocks in the `wannier90.win` file.
+in your directory. 
 
-Now, you have all the information you need to construct your desired Wannier functions.
-
+VASP will automatically fill in other necessary blocks in the `wannier90.win` file.
