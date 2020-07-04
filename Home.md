@@ -18,5 +18,10 @@ If you have satisfied the above prerequisites, choose a subject in the following
   * [spin-degenerage case]()
   * [spin-polarized case]()
   * [non collinear case]()
+* [Code structure and ideas]()
+  * [what's wrong with the original interface?]()
+  * [Code structure]()
 
-Good luck!
+## more exercises!
+- Check out Wannier90's own extensive tutorials!
+- Check out [my examples](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/tree/dev/example)!
