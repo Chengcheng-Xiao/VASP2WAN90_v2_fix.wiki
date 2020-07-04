@@ -43,7 +43,7 @@ end projections
 `LUNK_FMTED = .FALSE.` tells VASP to write unformatted UNK files.
 
 ### *formatted* UNK files
--keywords needed:
+- keywords needed:
 ```
 ISTART = 1
 ICHARG = 2
