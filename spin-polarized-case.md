@@ -5,21 +5,21 @@ This page describes the basic workflow of using the VASP2WANNIER90 interface to 
 - [Band_analysis](#Band_analysis)
 - [Wannierzation](#Wannierzation)
 
-## SCF
-- Keywords needed:
+### SCF
+Keywords needed:
 ```
 ISPIN = 2
 LCHARG = .TRUE.
 LWAVE = .TRUE.
 ```
 
-- Keyword optional:
-smearing can be optionally used.
+Keywords optional:
+- smearing:
 ```
 ISMEAR = 0
 SIGMA = xxx
 ```
-orbital projection can be optionally turned on.
+- orbital projections:
 ```
 LORBIT = 11
 ```
@@ -29,17 +29,18 @@ This can be done with the standard version `vasp_std` or the non-collinear versi
 
 The goal of this step is to generate self-consistent Bloch wavefunctions (in `WAVECAR`) and charge density (in `CHGCAR`).
 
-## Band_analysis
+### Band_analysis
 keywords needed:
 ```
 ISPIN = 2
+ICHARG = 11
 ISMEAR = 0
 SIGMA = xxx
 LORBIT = .TRUE.
 ```
 Then, using `p4vasp` or `pyband` you can plot the fat-bands and analysis which bands you want to wannierize and, additionally, the energy windows to use.
 
-## Wannierzation
+### Wannierzation
 - keywords needed:
 ```
 ISPIN = 2
@@ -115,7 +116,7 @@ And you should have:
 - wannier90.up.amn and wannier90.dn.amn
 - wannier90.up.eig and wannier90.dn.eig
 
-in your directory. And VASP has automatically written the other necessary blocks in the `wannier90.up.win` and `wannier90.dn.win` file.
+in your directory. 
 
-Now, you have all the information you need to construct your desired Wannier functions.
+VASP will automatically fill in other necessary blocks in the `wannier90.up.win` and `wannier90.dn.win` files.
 
