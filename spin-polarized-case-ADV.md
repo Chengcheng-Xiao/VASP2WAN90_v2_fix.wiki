@@ -21,15 +21,16 @@ LWRITE_UNK = .TRUE.
 LUNK_FMTED = .FALSE.
 ```
 - files needed:
-- wannier90.win
-- WAVECAR
-- CHGCAR
-- INCAR
-- KPOINTS
-- POSCAR
-- POTCAR
+  - wannier90.up.win
+  - wannier90.dn.win
+  - WAVECAR
+  - CHGCAR
+  - INCAR
+  - KPOINTS
+  - POSCAR
+  - POTCAR
 
-The `wannier90.win` file should at least contain:
+The `wannier90.up.win` and `wannier90.dn.win` file should at least contain:
 ```
 num_wann        =  ??
 
@@ -75,7 +76,7 @@ end projections
 `ISTART=1` and `ICHARG=1` tell VASP to read in the Bloch wavefunctions and charge density files. 
 `LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
 `LWRITE_UNK = .TRUE.` tells VASP to write periodic part of the wavefunctions (UNK files)
-`LUNK_FMTED = .FALSE.` tells VASP to write unformatted UNK files.
+`LUNK_FMTED = .TRUE.` tells VASP to write formatted UNK files.
 
 After the job is done, there should be a block in the `stdout` look like:
 ```
@@ -177,7 +178,7 @@ After the job is done, there should be a block in the `stdout` look like:
 and you should have no new files in you directory.
 
 ## Control-spin-channel
-For example, we want to comput the up channel.
+For example, we want to compute the up channel.
 -keywords needed:
 ```
 ISTART = 1
