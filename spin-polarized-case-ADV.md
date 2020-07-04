@@ -11,7 +11,7 @@ Please make sure you have already read the basic one.
 
 ## Write UNK files
 ### *unformatted* UNK files
--keywords needed:
+- keywords needed:
 ```
 ISTART = 1
 ISPIN = 2
@@ -39,13 +39,13 @@ begin projections
 end projections
 ```
 
-`ISTART=1` and `ICHARG=1` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`ISTART=1` and `ICHARG=2` tell VASP to read in the Bloch wavefunctions and charge density files. 
 `LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
 `LWRITE_UNK = .TRUE.` tells VASP to write periodic part of the wavefunctions (UNK files)
 `LUNK_FMTED = .FALSE.` tells VASP to write unformatted UNK files.
 
 ### *formatted* UNK files
--keywords needed:
+- keywords needed:
 ```
 ISTART = 1
 ISPIN = 2
@@ -127,7 +127,7 @@ And you should have:
 in your directory. 
 
 ## Control AMN and MMN
--keywords needed:
+- keywords needed:
 ```
 ISTART = 1
 ISPIN = 2
@@ -157,12 +157,12 @@ begin projections
 end projections
 ```
 
-`ISTART=1` and `ICHARG=1` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`ISTART=1` and `ICHARG=2` tell VASP to read in the Bloch wavefunctions and charge density files. 
 `LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
-`LCALC_MMN  = .FALSE.` tells VASP to *NOT* to compute MMN matrix
-`LCALC_AMN  = .FALSE.` tells VASP to *NOT* to write MMN matrix
-`LWRITE_MMN = .FALSE.` tells VASP to *NOT* tocompute AMN matrix
-`LWRITE_AMN = .FALSE.` tells VASP to *NOT* towrite AMN matrix
+`LCALC_MMN  = .FALSE.` tells VASP to *NOT* to compute the MMN matrix
+`LCALC_AMN  = .FALSE.` tells VASP to *NOT* to write the MMN matrix
+`LWRITE_MMN = .FALSE.` tells VASP to *NOT* tocompute the AMN matrix
+`LWRITE_AMN = .FALSE.` tells VASP to *NOT* towrite the AMN matrix
 
 After the job is done, there should be a block in the `stdout` look like:
 ```
@@ -175,11 +175,11 @@ After the job is done, there should be a block in the `stdout` look like:
  *---------------------------------------*
 ```
 
-and you should have no new files in you directory.
+and you should have *NO* new files in you directory.
 
-## Control-spin-channel
-For example, we want to compute the up channel.
--keywords needed:
+## Control spin channel
+For example, we want to compute the "up" channel.
+- keywords needed:
 ```
 ISTART = 1
 ISPIN = 2
@@ -188,13 +188,13 @@ LWANNIER90 = .TRUE.
 W90_SPIN = 1
 ```
 - files needed:
-- wannier90.up.win
-- WAVECAR
-- CHGCAR
-- INCAR
-- KPOINTS
-- POSCAR
-- POTCAR
+  - wannier90.up.win
+  - WAVECAR
+  - CHGCAR
+  - INCAR
+  - KPOINTS
+  - POSCAR
+  - POTCAR
 
 The `wannier90.up.win` file should at least contain:
 ```
@@ -205,7 +205,7 @@ begin projections
 end projections
 ```
 
-`ISTART=1` and `ICHARG=1` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`ISTART=1` and `ICHARG=2` tell VASP to read in the Bloch wavefunctions and charge density files. 
 `LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
 `W90_SPIN=1` tells VASP to only compute the up spin channel.
 
