@@ -1,7 +1,8 @@
 This page describes the advanced workflow of using the VASP2WANNIER90 interface to generate Wannier functions.
-Please make sure you have already read the basic one.
 
-# Wannierization step
+Please make sure you understand the basic workflow.
+
+# Wannierization options
 - [Write UNK file](#Write-UNK-files)
   - [unformatted UNK](*unformatted*-UNK-files)
   - [formatted UNK](*unformatted*-UNK-files)
@@ -19,13 +20,13 @@ LWRITE_UNK = .TRUE.
 LUNK_FMTED = .FALSE.
 ```
 - files needed:
-- wannier90.win
-- WAVECAR
-- CHGCAR
-- INCAR
-- KPOINTS
-- POSCAR
-- POTCAR
+  - wannier90.win
+  - WAVECAR
+  - CHGCAR
+  - INCAR
+  - KPOINTS
+  - POSCAR
+  - POTCAR
 
 The `wannier90.win` file should at least contain:
 ```
@@ -36,7 +37,7 @@ begin projections
 end projections
 ```
 
-`ISTART=1` and `ICHARG=1` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`ISTART=1` and `ICHARG=2` tell VASP to read in the Bloch wavefunctions and charge density files. 
 `LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
 `LWRITE_UNK = .TRUE.` tells VASP to write periodic part of the wavefunctions (UNK files)
 `LUNK_FMTED = .FALSE.` tells VASP to write unformatted UNK files.
@@ -71,7 +72,7 @@ end projections
 `ISTART=1` and `ICHARG=1` tell VASP to read in the Bloch wavefunctions and charge density files. 
 `LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
 `LWRITE_UNK = .TRUE.` tells VASP to write periodic part of the wavefunctions (UNK files)
-`LUNK_FMTED = .FALSE.` tells VASP to write unformatted UNK files.
+`LUNK_FMTED = .TRUE.` tells VASP to write formatted UNK files.
 
 After the job is done, there should be a block in the `stdout` look like:
 ```
@@ -132,10 +133,10 @@ end projections
 
 `ISTART=1` and `ICHARG=1` tell VASP to read in the Bloch wavefunctions and charge density files. 
 `LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
-`LCALC_MMN  = .FALSE.` tells VASP to *NOT* to compute MMN matrix
-`LCALC_AMN  = .FALSE.` tells VASP to *NOT* to write MMN matrix
-`LWRITE_MMN = .FALSE.` tells VASP to *NOT* tocompute AMN matrix
-`LWRITE_AMN = .FALSE.` tells VASP to *NOT* towrite AMN matrix
+`LCALC_MMN  = .FALSE.` tells VASP to *NOT* to compute the MMN matrix.
+`LCALC_AMN  = .FALSE.` tells VASP to *NOT* to write the MMN matrix.
+`LWRITE_MMN = .FALSE.` tells VASP to *NOT* to compute the AMN matrix.
+`LWRITE_AMN = .FALSE.` tells VASP to *NOT* to write the AMN matrix.
 
 After the job is done, there should be a block in the `stdout` look like:
 ```
@@ -146,7 +147,6 @@ After the job is done, there should be a block in the `stdout` look like:
  *---------------------------------------*
 ```
 
-and you should have no new files in you directory.
+and you should have *NO* new files in you directory. (Because we've disabled everything)
 
-Now, you have all the information you need to construct your desired Wannier functions.
-
+Additional blocks is still added to the `wannier90.win` file.
