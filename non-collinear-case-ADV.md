@@ -11,7 +11,7 @@ Please make sure you have already read the basic one.
 
 ## Write UNK files
 ### *unformatted* UNK files
--keywords needed:
+- keywords needed:
 ```
 ISTART = 1
 LNONCOLLINEAR = .TRUE.
@@ -38,13 +38,14 @@ begin projections
 end projections
 ```
 
-`ISTART=1` and `ICHARG=1` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`ISTART=1` and `ICHARG=2` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`LNONCOLLINEAR = .TRUE.` tells VASP to run non-collinear calculations.
 `LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
 `LWRITE_UNK = .TRUE.` tells VASP to write periodic part of the wavefunctions (UNK files)
 `LUNK_FMTED = .FALSE.` tells VASP to write unformatted UNK files.
 
 ### *formatted* UNK files
--keywords needed:
+- keywords needed:
 ```
 ISTART = 1
 LNONCOLLINEAR = .TRUE.
@@ -72,7 +73,8 @@ begin projections
 end projections
 ```
 
-`ISTART=1` and `ICHARG=1` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`ISTART=1` and `ICHARG=2` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`LNONCOLLINEAR = .TRUE.` tells VASP to run non-collinear calculations.
 `LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
 `LWRITE_UNK = .TRUE.` tells VASP to write periodic part of the wavefunctions (UNK files)
 `LUNK_FMTED = .TRUE.` tells VASP to write formatted UNK files.
@@ -107,7 +109,7 @@ And you should have:
 in your directory. 
 
 ## Control AMN and MMN
--keywords needed:
+- keywords needed:
 ```
 ISTART = 1
 LNONCOLLINEAR = .TRUE.
@@ -136,12 +138,13 @@ begin projections
 end projections
 ```
 
-`ISTART=1` and `ICHARG=1` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`ISTART=1` and `ICHARG=2` tell VASP to read in the Bloch wavefunctions and charge density files. 
 `LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
-`LCALC_MMN  = .FALSE.` tells VASP to *NOT* to compute MMN matrix
-`LCALC_AMN  = .FALSE.` tells VASP to *NOT* to write MMN matrix
-`LWRITE_MMN = .FALSE.` tells VASP to *NOT* tocompute AMN matrix
-`LWRITE_AMN = .FALSE.` tells VASP to *NOT* towrite AMN matrix
+`LNONCOLLINEAR = .TRUE.` tells VASP to run non-collinear calculations.
+`LCALC_MMN  = .FALSE.` tells VASP to *NOT* to compute the MMN matrix
+`LCALC_AMN  = .FALSE.` tells VASP to *NOT* to write the MMN matrix
+`LWRITE_MMN = .FALSE.` tells VASP to *NOT* tocompute the AMN matrix
+`LWRITE_AMN = .FALSE.` tells VASP to *NOT* towrite the AMN matrix
 
 After the job is done, there should be a block in the `stdout` that looks like:
 ```
@@ -152,15 +155,15 @@ After the job is done, there should be a block in the `stdout` that looks like:
  *---------------------------------------*
 ```
 
-and you should have no new files in you directory.
+and you should have *NO* new files in you directory.
 
 ## Write spn file
 __*IMPORTANT: this only works in serial!!*__
 
--keywords needed:
+- keywords needed:
 ```
 ISTART = 1
-ISPIN = 2
+LNONCOLLINEAR = .TRUE.
 ICHARG = 2
 LWANNIER90 = .TRUE.
 LWRITE_SPN = .TRUE.
@@ -184,7 +187,8 @@ begin projections
 end projections
 ```
 
-`ISTART=1` and `ICHARG=1` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`ISTART=1` and `ICHARG=2` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`LNONCOLLINEAR = .TRUE.` tells VASP to run non-collinear calculations.
 `LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
 `LWRITE_SPN = .TRUE.` tells VASP to compute the expectation of the Pauli matrix
 `LSPN_FMTED = .FALSE.` tells VASP to write the spn matrix in binary.
@@ -211,6 +215,5 @@ After the job is done, there should be a block in the `stdout` look like:
  *          Projection  12 done.         *
  *            AMN calculated.            *
  *            EIG written.               *
- *            UNK written.               *
  *---------------------------------------*
 
