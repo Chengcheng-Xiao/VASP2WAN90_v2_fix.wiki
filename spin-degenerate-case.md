@@ -32,6 +32,7 @@ The goal of this step is to generate self-consistent Bloch wavefunctions (in `WA
 ### Band_analysis
 keywords needed:
 ```
+ICHARG = 11
 ISMEAR = 0
 SIGMA = xxx
 LORBIT = .TRUE.
