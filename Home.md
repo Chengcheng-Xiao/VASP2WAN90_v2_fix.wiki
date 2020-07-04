@@ -10,11 +10,11 @@ If you have satisfied the above prerequisites, choose a subject in the following
 ## Table of Contents
 
 * [Keywords](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/Keywords)
-* [Basic Workflow]
+* Basic Workflow
   * [spin-degenerage case](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/spin-degenerate-case)
   * [spin-polarized case](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/spin-polarized-case)
   * [non collinear case](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/non-collinear-case)
-* [Advanced Workflow]
+* Advanced Workflow
   * [spin-degenerage case](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/spin-degenerate-case-ADV)
   * [spin-polarized case](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/spin-polarized-case-ADV)
   * [non collinear case](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/non-collinear-case-ADV)
@@ -25,3 +25,6 @@ If you have satisfied the above prerequisites, choose a subject in the following
 ## more exercises!
 - Check out Wannier90's own extensive tutorials!
 - Check out [my examples](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/tree/dev/example)!
+
+## Notes
+- [Notes](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/Notes)
