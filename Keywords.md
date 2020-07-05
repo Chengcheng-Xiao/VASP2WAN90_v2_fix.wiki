@@ -3,20 +3,22 @@ These keywords needs to be added to the `INCAR` file.
 
 ## OVERVIEW
 
-| Tag            | meaning                                         | value                 | default          |
-|--------------|---------------------------------------------|---------------------|----------------|
+| Tag                           | meaning                                         | value                 | default          |
+|-------------------------------|-------------------------------------------------|-----------------------|------------------|
 |   [LWANNIER90](#LWANNIER90)   | Do we want to use the interface?                | TRUE/FALSE            | FALSE            |
-|   [W90_SPIN  ](#W90_SPIN)  | Which collinear spin channel to compute?        | 0->all,1->up,2->down  | 0->all           |
-|   [LCALC_MMN ](#LCALC_MMN)  | Do we want calculate `mmn` matrix?              | TRUE/FALSE            | TRUE             |
-|   [LCALC_AMN ](#LCALC_AMN)  | Do we want calculate `amn` matrix?              | TRUE/FALSE            | TRUE             |
+|   [W90_SPIN  ](#W90_SPIN)     | Which collinear spin channel to compute?        | 0->all,1->up,2->down  | 0->all           |
+|   [LCALC_MMN ](#LCALC_MMN)    | Do we want calculate `mmn` matrix?              | TRUE/FALSE            | TRUE             |
+|   [LCALC_AMN ](#LCALC_AMN)    | Do we want calculate `amn` matrix?              | TRUE/FALSE            | TRUE             |
 |   [LWRITE_MMN](#LWRITE_MMN)   | Do we want to write `.mmn` file?                | TRUE/FALSE            | TRUE             |
 |   [LWRITE_AMN](#LWRITE_AMN)   | Do we want to write `.mmn` file?                | TRUE/FALSE            | TRUE             |
 |   [LWRITE_EIG](#LWRITE_EIG)   | Do we want to write `.eig` file?                | TRUE/FALSE            | TRUE             |
 |   [LWRITE_UNK](#LWRITE_UNK)   | Do we want the `UNK` files?                     | TRUE/FALSE            | FALSE            |
-|   [LUNK_FMTED](#LUNK_FMTED)   | Do we want the `UNK` files be human-redable?    | TRUE/FALSE            | FALSE            |
+|   [LUNK_FMTED](#LUNK_FMTED)   | Do we want the `UNK` files be human-readable?   | TRUE/FALSE            | FALSE            |
+|   [LREDUCE_UNK](#LREDUCE_UNK) | Do we want the `UNK` files be reduced in size?  | TRUE/FALSE            | FALSE            |
 |   [LWRITE_SPN](#LWRITE_SPN)   | Do we want the `.spn` files? (Serial only)      | TRUE/FALSE            | FALSE            |
-|   [LSPN_FMTED](#LSPN_FMTED)   | Do we want the `.spn` files be human-redable?   | TRUE/FALSE            | FALSE            |
+|   [LSPN_FMTED](#LSPN_FMTED)   | Do we want the `.spn` files be human-readable?  | TRUE/FALSE            | FALSE            |
 
+# Detailed explanations
 
 ## LWANNIER90
   - type = Boolean
@@ -85,6 +87,13 @@ These keywords needs to be added to the `INCAR` file.
   - This tag specify whether the UNK Matrix is written in human readable format.
     - `.FALSE.` binary format.
     - `.TRUE.` human readable format.
+
+## LREDUCE_UNK
+  - type = Boolean
+  - default = `.FALSE.`
+  - This tag specify whether the UNK Matrix is written in reduced size. The total grid size is 8 times smaller (each axis 2 times smaller)
+    - `.FALSE.` no reduction on UNK file size is performed.
+    - `.TRUE.` reduction on UNK file size is performed.
 
 ## LWRITE_SPN
   - type = Boolean
