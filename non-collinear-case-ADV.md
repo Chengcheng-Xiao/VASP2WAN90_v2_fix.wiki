@@ -216,6 +216,7 @@ After the job is done, there should be a block in the `stdout` look like:
  *            AMN calculated.            *
  *            EIG written.               *
  *---------------------------------------*
+```
 
 ## Only write `spn` file
 For now, `LWRITE_SPN` only works in serial (no way to collect distributed bands from multiple CPUs without more tedious code digging.). 
