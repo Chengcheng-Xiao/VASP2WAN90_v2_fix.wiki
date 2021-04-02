@@ -158,7 +158,7 @@ After the job is done, there should be a block in the `stdout` that looks like:
 and you should have *NO* new files in you directory.
 
 ## Write spn file
-__*IMPORTANT: this only works in serial!!*__
+__*IMPORTANT: `LWRITE_SPN` only works in serial!!*__
 
 - keywords needed:
 ```
@@ -216,4 +216,58 @@ After the job is done, there should be a block in the `stdout` look like:
  *            AMN calculated.            *
  *            EIG written.               *
  *---------------------------------------*
+
+## Only write `spn` file
+For now, `LWRITE_SPN` only works in serial (no way to collect distributed bands from multiple CPUs without more tedious code digging.). 
+Running everything (including `amn`, `mmn` calculations) can take a long time in serial.
+To avoid this, we can only calculate the `spn` matrix in serial, leaving other tasks in parallel.
+
+To do this, we need to turn off the all calculations except `spn`:
+
+- keywords needed:
+```
+ISTART = 1
+LNONCOLLINEAR = .TRUE.
+ICHARG = 2
+LWANNIER90 = .TRUE.
+LCALC_MMN = .FALSE.	
+LCALC_AMN = .FALSE.
+LWRITE_EIG = .FALSE.
+LWRITE_UNK = .FALSE.
+LWRITE_SPN = .TRUE.
+LSPN_FMTED = .FALSE.
+```
+- files needed:
+  - wannier90.win
+  - WAVECAR
+  - CHGCAR
+  - INCAR
+  - KPOINTS
+  - POSCAR
+  - POTCAR
+
+
+`ISTART=1` and `ICHARG=2` tell VASP to read in the Bloch wavefunctions and charge density files. 
+`LNONCOLLINEAR = .TRUE.` tells VASP to run non-collinear calculations.
+`LWANNIER90=.TRUE.` tells VASP to run the interface with default specs.
+`LCALC_MMN=.F.` tells the interface not to compute mmn matrix.
+`LCALC_AMN=.F.` tells the interface not to compute amn matrix.
+`LWRITE_EIG=.F.` tells the interface not to write eig matrix.
+`LWRITE_UNK=.F.` tells the interface not to write UNK files.
+`LWRITE_SPN = .TRUE.` tells VASP to compute the expectation of the Pauli matrix
+`LSPN_FMTED = .FALSE.` tells VASP to write the spn matrix in binary.
+
+
+After the job is done, there should be a block in the `stdout` look like:
+```
+ *---------------------------------------*
+ *             VASP2WANNIER90            *
+ *---------------------------------------*
+ *          Non-collinear spin           *
+ *            SPN calculated.            *
+ *---------------------------------------*
+
+
+
+
 
