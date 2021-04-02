@@ -266,6 +266,7 @@ After the job is done, there should be a block in the `stdout` look like:
  *          Non-collinear spin           *
  *            SPN calculated.            *
  *---------------------------------------*
+```
 
 
 
