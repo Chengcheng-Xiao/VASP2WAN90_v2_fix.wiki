@@ -1,5 +1,7 @@
 This page describes the basic workflow of using the VASP2WANNIER90 interface to generate Wannier functions.
 
+__⚠️NOTE__: For non-collinear case (and calculations with SOC), `ISYM=-1` is highly recommended.
+
 # Steps
 - [SCF](#SCF)
 - [Band_analysis](#Band_analysis)
