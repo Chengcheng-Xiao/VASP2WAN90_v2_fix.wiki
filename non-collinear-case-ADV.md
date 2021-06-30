@@ -1,6 +1,8 @@
 This page describes the advanced workflow of using the VASP2WANNIER90 interface to generate Wannier functions.
 Please make sure you have already read the basic one.
 
+__⚠️NOTE__: For non-collinear case (and calculations with SOC), `ISYM=-1` is highly recommended.
+
 # Wannierization step
 - [Write UNK file](#Write-UNK-files)
   - [unformatted UNK](*unformatted*-UNK-files)
