@@ -10,6 +10,5 @@
   * [spin-polarized case](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/spin-polarized-case-ADV)
   * [non collinear case](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/non-collinear-case-ADV)
 * Code structure and ideas
-  * [what's wrong with the original interface?](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/Keywords)
-  * [Code structure]()
+  * [what's wrong with the original interface?](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/what's-wrong-with-the-original-interface%3F#original-symptoms)
 * [Notes](https://github.com/Chengcheng-Xiao/VASP2WAN90_v2_fix/wiki/Notes)
